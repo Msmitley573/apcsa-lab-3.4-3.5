@@ -174,12 +174,14 @@ public class BusPass
     public boolean ride()
     {
         // TODO Part 4: take one ride if one is left; return whether you did
-        if (ridesLeft > 0)
+        if (ridesLeft == 0)
         {
+            return false;
+        }
             ridesLeft -= 1;
             return true;
-        }
-        return false;
+        
+        
     }
 
     // ---------------------------------------------------------------
