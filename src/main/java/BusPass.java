@@ -56,24 +56,33 @@ public class BusPass
     public BusPass(String name, int rides)
     {
         // TODO Part 1: give every instance variable its starting value
+        rider = name;     
+        ridesTaken = 0;
+        ridesLeft = rides;
+
+
     }
 
-    public String getRider()
+    public  String getRider()
     {
         // TODO Part 1: return the rider's name
-        return "";
+
+        return rider;
+
+
+        
     }
 
     public int getRidesLeft()
     {
         // TODO Part 1: return how many rides are left
-        return 0;
+        return ridesLeft;
     }
 
     public int getRidesTaken()
     {
         // TODO Part 1: return how many rides have been taken
-        return 0;
+        return ridesTaken;
     }
 
     // ---------------------------------------------------------------
@@ -96,6 +105,9 @@ public class BusPass
     public BusPass(String name)
     {
         // TODO Part 2: a standard pass -- 10 rides left, 0 taken
+        rider = name;
+        ridesLeft = 10;
+        ridesTaken = 0; 
     }
 
     // ---------------------------------------------------------------
@@ -124,6 +136,11 @@ public class BusPass
     public void addRides(int rides)
     {
         // TODO Part 3: add rides to ridesLeft, but only if rides is positive
+        if (rides > 0)
+        {
+            ridesLeft += rides;  
+        }
+        return;
     }
 
     // ---------------------------------------------------------------
@@ -157,6 +174,11 @@ public class BusPass
     public boolean ride()
     {
         // TODO Part 4: take one ride if one is left; return whether you did
+        if (ridesLeft > 0)
+        {
+            ridesLeft -= 1;
+            return true;
+        }
         return false;
     }
 
@@ -176,7 +198,21 @@ public class BusPass
     public String getStatus()
     {
         // TODO Part 5: return the status line
-        return "";
+        String text; 
+        text =  rider + ":" + " ";
+         if (ridesLeft == 0)
+         {
+            text +=  "no" + " " + "rides" + " " + "left";
+         }
+         if (ridesLeft == 1 )
+         {
+            text += "1" + " " + "ride" + " " + "left";
+         }
+         if (ridesLeft > 1)
+            {
+               text += ridesLeft + " " +  "rides" + " " + "left";
+            }
+         return text;
     }
 
     // ---------------------------------------------------------------
@@ -198,6 +234,15 @@ public class BusPass
     public int rideMany(int trips)
     {
         // TODO Part 6: call ride() trips times; count the ones that worked
-        return 0;
+        int x = 0;
+        while (trips > 0)
+        {
+            if (ride())
+            {
+                x += 1;
+            }
+            trips -= 1;
+        }
+        return x;
     }
 }
